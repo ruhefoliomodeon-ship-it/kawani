@@ -13,3 +13,74 @@
 .modal-body .record-main{min-width:0;overflow-wrap:anywhere}
 .modal-body .section{margin-top:18px}
 @media print{#top,#dock,#toast,dialog,.page-head button,.toolbar,button{display:none!important}#app{padding:0!important;max-width:none!important}.card{box-shadow:none!important;break-inside:avoid}body{background:white!important;color:#111!important}}
+
+/* V2.1 — business card and password visibility */
+.password-field>label{font-weight:650;color:var(--ink);font-size:13px}
+.password-wrap{position:relative;display:flex;align-items:center;min-width:0;width:100%}
+.password-wrap input{width:100%;padding-right:54px}
+.password-eye{position:absolute;right:3px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:40px;background:transparent;border:0;border-radius:8px;color:var(--muted);cursor:pointer}
+.password-eye:hover{color:var(--green);background:var(--mint)}
+.password-eye:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+.password-eye .flow-icon{width:21px;height:21px}
+.calling-card-layout{width:min(100%,800px);display:grid;gap:18px;margin:0 auto}
+.calling-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(142px,29%);isolation:isolate;background:#fff;color:#183628;border:1px solid #c4d7ca;border-top:5px solid var(--orange);border-radius:15px;box-shadow:0 10px 30px #143e2721;min-width:0;overflow:hidden;min-height:340px;aspect-ratio:1.75}
+.calling-card-main{display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:clamp(20px,4vw,38px);min-width:0}
+.calling-brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.055em;font-size:23px;color:var(--forest)}
+.calling-brand img{width:29px;height:29px;object-fit:contain}
+.calling-brand b{color:var(--orange)}
+.calling-identity h2{font-size:clamp(22px,4vw,38px);line-height:1.13;letter-spacing:-.035em;margin:0 0 7px;font-weight:800;overflow-wrap:anywhere}
+.calling-identity strong{font-size:clamp(13px,2.1vw,18px);font-weight:650;color:var(--green);display:block;line-height:1.28;overflow-wrap:anywhere}
+.calling-identity p{color:#52675c;margin:5px 0 0;line-height:1.35;font-size:clamp(12px,1.7vw,15px);overflow-wrap:anywhere}
+.calling-contacts{display:grid;gap:9px;min-width:0}
+.calling-contact{display:flex;align-items:flex-start;gap:10px;min-width:0;font-size:clamp(11px,1.65vw,14px);line-height:1.3;color:#1c3c2b}
+.calling-contact>.flow-icon{flex:0 0 16px;width:16px;height:16px;margin-top:3px;stroke-width:2;color:var(--green)}
+.calling-contact>div{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+.calling-contact-label{font-size:10px;color:#65796b;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+.calling-contact a{color:#1c3c2b;text-decoration:none;overflow-wrap:anywhere}
+.calling-contact a:hover{text-decoration:underline}
+.calling-card-qr{background:linear-gradient(152deg,#104a34,#176b48 68%,#0e5138);position:relative;color:#fff;display:flex;flex-direction:column;gap:12px;justify-content:center;align-items:center;padding:18px;overflow:hidden;text-align:center;isolation:isolate}
+.calling-card-qr::before,.calling-card-qr::after{content:"";position:absolute;z-index:-1;width:170%;aspect-ratio:1;transform:rotate(32deg);border:1px solid #ffffff1c;border-radius:30px;pointer-events:none}
+.calling-card-qr::before{top:-50%;right:-60%}
+.calling-card-qr::after{bottom:-68%;left:-65%}
+.calling-qr-inner{width:100%;max-width:168px;position:relative;background:white;border-radius:8px;padding:3px;line-height:0;box-shadow:0 3px 15px #002d1855}
+.calling-qr-inner .qr{max-width:none;width:100%;padding:0;border:0;display:block;line-height:0;border-radius:5px;overflow:hidden}
+.calling-qr-inner .qr svg{display:block;width:100%;height:auto}
+.calling-card-qr>span{font-size:11px;line-height:1.4;color:#fff;font-weight:600}
+.calling-qr-unavailable{font-size:12px;line-height:1.35;padding:6px}
+.calling-controls{padding:16px}
+.guest-calling-card{max-width:820px}
+.guest-calling-card>.card{padding:0;border:0;background:transparent;box-shadow:none}
+.guest-calling-card>.card>.row{padding:8px 2px}
+@media(max-width:480px){
+.calling-card{grid-template-columns:minmax(0,1fr) 116px;min-height:275px;aspect-ratio:auto;border-radius:12px}
+.calling-card-main{gap:16px;padding:17px 13px 20px 16px}
+.calling-brand{font-size:20px}.calling-brand img{width:24px;height:24px}
+.calling-identity h2{font-size:23px}
+.calling-card-qr{padding:8px;gap:8px}
+.calling-card-qr>span{font-size:10px}
+.calling-contacts{gap:8px}.calling-contact{gap:6px}.calling-contact>.flow-icon{width:14px;height:14px;flex-basis:14px}
+.calling-contact-label{font-size:9px}
+}
+@media(max-width:340px){.calling-card{grid-template-columns:minmax(0,1fr) 100px}.calling-card-main{padding:13px 10px;gap:12px}.calling-identity h2{font-size:20px}}
+@media print{
+body.calling-card-print #app>.page-head,body.calling-card-print .calling-controls,body.calling-card-print .guest-calling-card .row{display:none!important}
+body.calling-card-print .calling-card-layout,body.calling-card-print .guest-calling-card{width:3.5in;max-width:none;margin:0}
+body.calling-card-print .calling-card{width:3.5in;min-height:2in;height:auto;aspect-ratio:1.75;grid-template-columns:minmax(0,1fr) 1.02in;box-shadow:none;border-radius:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}
+body.calling-card-print .calling-card-main{padding:.13in;gap:.07in}
+body.calling-card-print .calling-brand{font-size:10pt}.calling-brand img{width:15px;height:15px}
+body.calling-card-print .calling-identity h2{font-size:14pt;margin-bottom:3px}
+body.calling-card-print .calling-identity strong{font-size:8pt}
+body.calling-card-print .calling-identity p{font-size:7pt}
+body.calling-card-print .calling-contacts{gap:3px}
+body.calling-card-print .calling-contact{font-size:7pt;gap:4px}
+body.calling-card-print .calling-contact>.flow-icon{width:11px;height:11px;flex-basis:11px}
+body.calling-card-print .calling-contact-label{font-size:6pt}
+body.calling-card-print .calling-card-qr{padding:6px;gap:5px}
+body.calling-card-print .calling-card-qr>span{font-size:6pt}
+}
+.calling-qr-button{display:block;border:0;cursor:zoom-in}
+.calling-qr-button:focus-visible{outline:3px solid #ffb65e;outline-offset:4px}
+.calling-qr-large{display:flex;justify-content:center;padding:16px}
+.calling-qr-large .qr{max-width:320px;width:min(100%,320px);line-height:0}
+.calling-qr-large .qr svg{width:100%;height:auto}
+@media print{body.calling-card-print .calling-qr-button{display:block!important;box-shadow:none;cursor:default}}
