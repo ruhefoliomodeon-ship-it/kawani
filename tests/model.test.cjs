@@ -3,11 +3,11 @@ const path=require('node:path'), root=path.join(__dirname,'..');
 const state=new Map(),els=new Map();
 function node(id){if(!els.has(id))els.set(id,{innerHTML:'',textContent:'',hidden:false,open:false,scrollTop:0,classList:{add(){},remove(){}},showModal(){this.open=true},close(){this.open=false}});return els.get(id)}
 const context=vm.createContext({console,crypto:crypto.webcrypto,Date,Intl,structuredClone,URL,URLSearchParams,Blob,FormData,TextEncoder,location:{href:'http://localhost/',search:'',hash:'',pathname:'/'},window:{KAWANI_CONFIG:{},scrollTo(){}},history:{replaceState(){}},document:{querySelector:node,addEventListener(){}},localStorage:{getItem:k=>state.get(k)||null,setItem:(k,v)=>state.set(k,v),removeItem:k=>state.delete(k)},setTimeout:()=>0,clearTimeout(){},setInterval(){},confirm:()=>true});
-for(const file of ['icons.js','model.js','backend.js','app.js'])vm.runInContext(fs.readFileSync(path.join(root,'js',file),'utf-8'),context,{filename:file});
+for(const file of ['icons.js','model.js','v2-model.js','backend.js','v2.js','app.js'])vm.runInContext(fs.readFileSync(path.join(root,'js',file),'utf-8'),context,{filename:file});
 (async()=>{
  await vm.runInContext(`(async()=>{await startDemo();profile={...DEFAULT_PROFILE,name:'Demo',school:'Sample School',district:'Sample District',role:'PDO',modules:roleModules('PDO',['Finance','Records','Programs','Administration']),groups:['Finance','Records','Programs','Administration']};await API.saveProfile(user,profile);await seedDemo(profile);await refresh(false);render()})()`,context);
  assert.match(node('#app').innerHTML,/Good (morning|afternoon|evening), Demo/);assert.match(node('#app').innerHTML,/Budget Wallet/);
- for(const k of ['workspace','connect','inbox','profile','card','links','calendar','funds','allocations','liquidation','liaison','documents','requests','personnel','supplies','projects','journal','partners','activities','reports','ideas','notes','files','templates','tasks','procurement','checks','claims']){
+ for(const k of ['workspace','connect','inbox','profile','card','links','calendar','funds','allocations','liquidation','liaison','documents','requests','personnel','supplies','projects','journal','partners','activities','reports','ideas','notes','files','templates','tasks','procurement','checks','claims','insights']){
   vm.runInContext(`route('${k}')`,context);assert.match(node('#app').innerHTML,/<h1>/,`page ${k}`);
  }
  const tests=`(()=>{
