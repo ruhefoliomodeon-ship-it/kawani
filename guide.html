@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#176b48">
+<title>KAWANI — Guided Demo</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="css/guide.css">
+</head>
+<body>
+<header class="guide-top">
+  <div class="guide-bar">
+    <a class="guide-back" id="return-link" href="index.html" aria-label="Back to KAWANI"><span data-icon="back"></span><span>Back</span></a>
+    <div class="guide-brand"><img src="assets/icon.svg" alt=""><span>kawani<b>.</b></span><span class="brand-divider"></span><span class="brand-caption">Guided Demo</span></div>
+    <a id="practice-top" class="practice-link" href="index.html?practice=1"><span data-icon="tasks"></span><span>Practice workspace</span></a>
+  </div>
+</header>
+<main class="guide-main">
+  <div class="guide-intro">
+    <div><h1>Learn with KAWANI</h1><div class="guide-topic" id="current-chapter-text">Getting started</div></div>
+    <button class="settings-toggle" id="voice-settings-button" type="button" aria-expanded="false" aria-controls="voice-settings"><span data-icon="settings"></span><span>Narration settings</span></button>
+  </div>
+  <div class="voice-settings" id="voice-settings" hidden>
+    <label>Language<select id="language"><option value="tl">Taglish</option><option value="en">English</option></select></label>
+    <label>Voice<select id="voice"><option value="">Automatic (best available)</option></select></label>
+    <label>Speed<select id="rate"><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option></select></label>
+    <p id="voice-note">Narration uses the voices available on your device. Captions work even without a voice.</p>
+  </div>
+  <div class="guide-layout">
+    <div class="player-column">
+      <section class="player" aria-label="Animated tutorial">
+        <div class="stage" id="stage">
+          <div class="stage-grid">
+            <div class="host-zone">
+              <div class="host-name"><span class="host-dot"></span> KAWANI</div>
+              <div class="host" id="host" aria-hidden="true">
+                <div class="host-shadow"></div>
+                <div class="host-hair-back"></div>
+                <div class="host-neck"></div>
+                <div class="host-body"><div class="host-shirt"></div><div class="lapel left"></div><div class="lapel right"></div><div class="lanyard"></div><div class="id-card"></div></div>
+                <div class="host-arm host-arm-left"><div class="host-hand"></div></div>
+                <div class="host-arm host-arm-right"><div class="host-hand"></div></div>
+                <div class="host-head">
+                  <div class="host-ear left"></div><div class="host-ear right"></div>
+                  <div class="host-hair-front"></div><div class="host-hair-swoop"></div>
+                  <span class="host-brow left"></span><span class="host-brow right"></span>
+                  <span class="host-eye left"></span><span class="host-eye right"></span>
+                  <span class="host-nose"></span><span class="host-cheek left"></span><span class="host-cheek right"></span>
+                  <span class="host-mouth"></span>
+                </div>
+              </div>
+            </div>
+            <div class="scene-zone">
+              <div class="scene-top"><span id="scene-kicker">Walkthrough</span><span class="sample-label">Sample data</span></div>
+              <div id="scene" class="scene" aria-label="Current example"></div>
+            </div>
+          </div>
+          <div class="stage-accent"></div>
+        </div>
+        <div class="caption-panel" id="caption-panel">
+          <div class="caption-top"><span class="caption-speaker"><span data-icon="mic"></span> KAWANI</span><span id="voice-state" role="status">Ready</span></div>
+          <p id="caption" lang="fil">Welcome! Press Play to begin the guided demo.</p>
+        </div>
+        <div class="player-controls">
+          <div class="progress-row"><span id="progress-text">1 / 1</span><input id="timeline" type="range" min="0" max="1" value="0" step="1" aria-label="Jump to tutorial step"><span id="percent-text">0%</span></div>
+          <div class="transport">
+            <div class="transport-group">
+              <button class="control icon-control" id="prev" type="button" aria-label="Previous step" title="Previous step"><span data-icon="skip-back"></span></button>
+              <button class="control primary-control" id="play" type="button"><span data-icon="play"></span><span id="play-label">Play</span></button>
+              <button class="control icon-control" id="next" type="button" aria-label="Next step" title="Next step"><span data-icon="skip-forward"></span></button>
+              <button class="control icon-control" id="replay" type="button" aria-label="Restart chapter" title="Restart chapter"><span data-icon="refresh"></span></button>
+            </div>
+            <div class="transport-group">
+              <button class="control" id="sound" type="button" aria-pressed="true"><span data-icon="volume"></span><span id="sound-label">Voice on</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="guide-summary" aria-labelledby="lesson-title">
+        <h2 id="lesson-title">Getting started</h2>
+        <ul id="lesson-points"></ul>
+        <div class="lesson-actions">
+          <button id="next-chapter" type="button" class="outline-button"><span>Next chapter</span><span data-icon="right"></span></button>
+          <a id="practice-bottom" class="practice-secondary" href="index.html?practice=1">Try it in the practice workspace <span data-icon="right"></span></a>
+        </div>
+      </section>
+    </div>
+    <aside class="chapters" aria-label="Tutorial chapters">
+      <div class="chapters-head"><h2>Chapters</h2><span id="chapter-count"></span></div>
+      <nav id="chapter-list" aria-label="Select chapter"></nav>
+    </aside>
+  </div>
+  <noscript><div class="no-script">Enable JavaScript to play the animated guide. You can still return to KAWANI.</div></noscript>
+</main>
+<script src="js/guide-content.js"></script>
+<script src="js/guide.js"></script>
+</body>
+</html>

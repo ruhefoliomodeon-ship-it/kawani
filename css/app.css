@@ -84,3 +84,6 @@ body.calling-card-print .calling-card-qr>span{font-size:6pt}
 .calling-qr-large .qr{max-width:320px;width:min(100%,320px);line-height:0}
 .calling-qr-large .qr svg{width:100%;height:auto}
 @media print{body.calling-card-print .calling-qr-button{display:block!important;box-shadow:none;cursor:default}}
+
+/* V2.2: accessible tutorial navigation */
+a.guide-entry{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;min-height:44px;text-align:center;white-space:normal}
